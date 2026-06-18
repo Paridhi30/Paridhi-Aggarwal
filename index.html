@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paridhi Aggarwal — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #F9EEF0;
+    --blush-mid: #EDD5DA;
+    --blush-deep: #C4848F;
+    --sage: #EBF0EB;
+    --sage-mid: #C6D9C6;
+    --sage-deep: #7A9E7A;
+    --lavender: #EEE9F8;
+    --lavender-mid: #D3C6F0;
+    --lavender-deep: #8B75C4;
+    --peach: #FDF0E6;
+    --peach-mid: #F5D5B0;
+    --peach-deep: #C4885A;
+    --cream: #FDFAF6;
+    --text-dark: #2E2530;
+    --text-mid: #5C4F60;
+    --text-light: #9B8FA0;
+    --white: #FFFFFF;
+    --border: rgba(180,160,190,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--text-mid); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blush-deep); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-blob {
+    position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--blush-mid); top: -80px; right: -100px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--lavender-mid); bottom: 0; left: -80px; }
+  .blob-3 { width: 260px; height: 260px; background: var(--sage-mid); top: 40%; left: 45%; }
+
+  .hero-inner {
+    max-width: 700px; text-align: center; position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blush-deep);
+    background: var(--blush);
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 600; line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 1.2rem;
+  }
+  .hero-tagline {
+    font-size: 1.05rem; color: var(--text-mid); font-weight: 400;
+    max-width: 520px; margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn {
+    padding: 0.7rem 1.8rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.03em;
+    cursor: pointer; text-decoration: none; transition: transform 0.18s, box-shadow 0.18s;
+    display: inline-block;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--blush-deep); color: white;
+    box-shadow: 0 4px 18px rgba(196,132,143,0.35);
+  }
+  .btn-outline {
+    background: transparent; color: var(--blush-deep);
+    border: 1.5px solid var(--blush-deep);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--blush-deep); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600;
+    color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-divider {
+    width: 48px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--blush-deep), var(--lavender-deep));
+    margin-bottom: 2.5rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--text-mid); font-size: 1rem; margin-bottom: 1rem; line-height: 1.85; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .stat-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 600; color: var(--blush-deep); display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-light); font-weight: 500; margin-top: 4px; display: block; }
+
+  /* BACKGROUND */
+  #background { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blush-mid), var(--lavender-mid), var(--sage-mid));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; padding-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.45rem; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2.5px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blush-deep);
+    background: var(--blush);
+  }
+  .timeline-dot.sage { box-shadow: 0 0 0 2px var(--sage-deep); background: var(--sage); }
+  .timeline-dot.lavender { box-shadow: 0 0 0 2px var(--lavender-deep); background: var(--lavender); }
+  .timeline-period {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-light); margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-size: 1.05rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.2rem;
+  }
+  .timeline-where {
+    font-size: 0.9rem; color: var(--blush-deep); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .timeline-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.75; }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+  .skill-card {
+    border-radius: 16px;
+    padding: 1.6rem 1.4rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); }
+  .skill-card.blush { background: var(--blush); }
+  .skill-card.sage { background: var(--sage); }
+  .skill-card.lavender { background: var(--lavender); }
+  .skill-card.peach { background: var(--peach); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.8rem; display: block; }
+  .skill-category {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-light); margin-bottom: 0.6rem;
+  }
+  .skill-name { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.8rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.78rem; font-weight: 500;
+    padding: 4px 12px; border-radius: 100px;
+    background: rgba(255,255,255,0.7); color: var(--text-mid);
+    border: 1px solid var(--border);
+  }
+
+  /* HOBBIES */
+  #hobbies { background: var(--cream); }
+  .hobbies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .hobby-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hobby-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(180,130,160,0.12); }
+  .hobby-emoji { font-size: 2.4rem; margin-bottom: 1rem; display: block; }
+  .hobby-title { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.4rem; }
+  .hobby-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* CONTACT / FOOTER */
+  #contact {
+    background: linear-gradient(135deg, var(--blush) 0%, var(--lavender) 60%, var(--sage) 100%);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+  #contact .section-title { color: var(--text-dark); }
+  #contact .section-divider { margin: 0 auto 2.5rem; }
+  #contact p { color: var(--text-mid); max-width: 480px; margin: 0 auto 2.5rem; font-size: 1rem; line-height: 1.8; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.65rem 1.4rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 600; text-decoration: none;
+    background: var(--white); color: var(--text-dark);
+    border: 1px solid var(--border);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .contact-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(180,130,160,0.2); }
+
+  footer {
+    background: var(--white); border-top: 1px solid var(--border);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.82rem; color: var(--text-light);
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--white); }
+  .achievements-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .achievement-card {
+    background: var(--cream); border-radius: 14px;
+    border-left: 4px solid var(--blush-deep);
+    padding: 1.2rem 1.4rem;
+  }
+  .achievement-card.sage-border { border-left-color: var(--sage-deep); }
+  .achievement-card.lavender-border { border-left-color: var(--lavender-deep); }
+  .achievement-card.peach-border { border-left-color: var(--peach-deep); }
+  .achievement-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+  .achievement-card strong { color: var(--text-dark); font-weight: 600; }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hobbies-grid { grid-template-columns: 1fr 1fr; }
+    .achievements-list { grid-template-columns: 1fr; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+  }
+  @media (max-width: 480px) {
+    .hobbies-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Paridhi.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#background">Journey</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#hobbies">Life</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-blob blob-1"></div>
+  <div class="hero-bg-blob blob-2"></div>
+  <div class="hero-bg-blob blob-3"></div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">MBA · Strategy · Marketing</span>
+    <h1 class="hero-name">Paridhi<br>Aggarwal</h1>
+    <p class="hero-tagline">
+      Strategy consultant in the making. From managing campaign teams at a Delhi agency to forecasting EV adoption at Frost & Sullivan — I connect data, people, and ideas into outcomes.
+    </p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-primary">Get to know me</a>
+      <a href="#contact" class="btn btn-outline">Let's connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Curious mind, strategic heart.</h2>
+        <div class="section-divider"></div>
+        <p>
+          I'm Paridhi — a first-year MBA student at Xavier Institute of Management, Bhubaneswar (XIMB), specialising in Business Management (2026–28). Originally from Delhi, I'm driven by the intersection of numbers and narratives: I love turning messy data into clear stories and complex problems into actionable plans.
+        </p>
+        <p>
+          Before XIMB, I spent time building real-world experience across a strategy consultancy, a founder's office, and a CA firm — each chapter teaching me something different about how businesses actually work.
+        </p>
+        <p>
+          I'm also a dancer at heart, a competitive problem-solver, and someone who believes that the best strategies always start with deeply understanding people.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-num">89%</span>
+          <span class="stat-label">BBA Score, MIMS Delhi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">91.6</span>
+          <span class="stat-label">CAT 2024 Percentile</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Internships Completed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">15th</span>
+          <span class="stat-label">College rank out of 350+ students</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND / TIMELINE -->
+<section id="background">
+  <div class="container">
+    <p class="section-label">My Journey</p>
+    <h2 class="section-title">How I got here.</h2>
+    <div class="section-divider"></div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot lavender"></div>
+        <div class="timeline-period">2026 – 2028 (current)</div>
+        <div class="timeline-role">MBA – Business Management</div>
+        <div class="timeline-where">Xavier Institute of Management Bhubaneswar (XIMB)</div>
+        <div class="timeline-desc">Pursuing my MBA with a focus on strategy, marketing, and leadership. XIMB is one of India's top B-schools, and every day here sharpens how I think about business problems.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="box-shadow: 0 0 0 2px var(--peach-deep); background: var(--peach);"></div>
+        <div class="timeline-period">Dec 2025 – Mar 2026</div>
+        <div class="timeline-role">Founder's Office Intern</div>
+        <div class="timeline-where">Adshift — Marketing & Strategy Agency, Delhi</div>
+        <div class="timeline-desc">Led content strategy and campaign execution for 4 client brands. Managed a 15-member team and coordinated with 4 partner agencies to streamline delivery. Worked directly alongside leadership on new account pitches and growth strategy.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot sage"></div>
+        <div class="timeline-period">Jul – Sep 2025</div>
+        <div class="timeline-role">Strategy Consulting Intern</div>
+        <div class="timeline-where">Frost & Sullivan — Global Research & Consulting</div>
+        <div class="timeline-desc">Led market assessments for medium and heavy commercial vehicles (MHCVs) across India and global markets. Built Excel-based forecasting models projecting adoption trends to 2030. Created executive OEM presentations synthesising competitor benchmarks and policy insights.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2022 – 2025</div>
+        <div class="timeline-role">Bachelor of Business Administration (BBA)</div>
+        <div class="timeline-where">Maharaja Agrasen Institute of Management Studies, GGSIPU — 89%</div>
+        <div class="timeline-desc">Ranked 15th out of 350+ students in my second semester. Headed Corporate Relations for the Training & Placement Cell, onboarding 18 companies and facilitating recruitment for 50+ students. Conducted research projects on Maruti Suzuki and Reliance JIO using frameworks like SWOT, PESTLE, and Chi-square analysis.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="box-shadow: 0 0 0 2px #C4885A; background: var(--peach);"></div>
+        <div class="timeline-period">Jul – Sep 2023</div>
+        <div class="timeline-role">Intern</div>
+        <div class="timeline-where">Himanshu Sunil & Associates (CA Firm)</div>
+        <div class="timeline-desc">Streamlined invoice and expense documentation, reducing audit retrieval time by 20%. Handled end-to-end financial data entry and tax filing for 5+ clients daily using Tally and Computax with 98% accuracy.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot lavender"></div>
+        <div class="timeline-period">2022</div>
+        <div class="timeline-role">CBSE Class XII — 95.75%</div>
+        <div class="timeline-where">National Victor Public School, Delhi</div>
+        <div class="timeline-desc">Scored 97% in Accounts. Laid the foundation for my love of numbers and analytical thinking.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">What I bring to the table.</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card blush">
+        <span class="skill-icon">📊</span>
+        <div class="skill-category">Analysis</div>
+        <div class="skill-name">Market Research & Strategy</div>
+        <div class="skill-tags">
+          <span class="tag">SWOT</span><span class="tag">PESTLE</span>
+          <span class="tag">Forecasting</span><span class="tag">Competitor Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card sage">
+        <span class="skill-icon">💼</span>
+        <div class="skill-category">Tools</div>
+        <div class="skill-name">Business & Finance Tools</div>
+        <div class="skill-tags">
+          <span class="tag">MS Excel</span><span class="tag">Tally</span>
+          <span class="tag">Computax</span><span class="tag">PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-card lavender">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-category">Creative</div>
+        <div class="skill-name">Content & Design</div>
+        <div class="skill-tags">
+          <span class="tag">Canva</span><span class="tag">Content Strategy</span>
+          <span class="tag">Campaign Planning</span>
+        </div>
+      </div>
+      <div class="skill-card peach">
+        <span class="skill-icon">🤝</span>
+        <div class="skill-category">Leadership</div>
+        <div class="skill-name">People & Operations</div>
+        <div class="skill-tags">
+          <span class="tag">Team Management</span><span class="tag">Stakeholder Coordination</span>
+          <span class="tag">Corporate Relations</span>
+        </div>
+      </div>
+      <div class="skill-card sage">
+        <span class="skill-icon">📈</span>
+        <div class="skill-category">Consulting</div>
+        <div class="skill-name">Strategy Consulting</div>
+        <div class="skill-tags">
+          <span class="tag">Market Entry</span><span class="tag">OEM Strategy</span>
+          <span class="tag">Executive Presentations</span>
+        </div>
+      </div>
+      <div class="skill-card blush">
+        <span class="skill-icon">🧮</span>
+        <div class="skill-category">Quantitative</div>
+        <div class="skill-name">Data & Analytics</div>
+        <div class="skill-tags">
+          <span class="tag">Chi-square Analysis</span><span class="tag">Survey Design</span>
+          <span class="tag">Financial Modelling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="background: var(--cream);">
+  <div class="container">
+    <p class="section-label">Wins</p>
+    <h2 class="section-title">A few highlights.</h2>
+    <div class="section-divider"></div>
+    <div class="achievements-list">
+      <div class="achievement-card">
+        <p><strong>🥇 1st Position — Odyssey of Mind</strong><br>State-level creative problem-solving competition among 40+ teams.</p>
+      </div>
+      <div class="achievement-card sage-border">
+        <p><strong>🥈 2nd Position — Choreonite, IIT Bombay</strong><br>Competed at Mood Indigo (Asia's largest cultural fest) and secured 2nd place, earning a ₹12,000 cash prize.</p>
+      </div>
+      <div class="achievement-card lavender-border">
+        <p><strong>🏆 Top 5 — IIT Delhi Consulting Competition</strong><br>Ranked in the top 5 out of 850+ teams in a national consulting case competition.</p>
+      </div>
+      <div class="achievement-card peach-border">
+        <p><strong>📐 91.64 Percentile — CAT 2024</strong><br>Including 94.05 percentile in Quantitative Aptitude, securing admission to XIMB.</p>
+      </div>
+      <div class="achievement-card">
+        <p><strong>🎓 15th Rank — MIMS College</strong><br>Achieved 15th position out of 350+ students during the second semester of my BBA.</p>
+      </div>
+      <div class="achievement-card sage-border">
+        <p><strong>📋 Top 5 — Kirori Mal College</strong><br>Ranked in the top 5 out of 500+ teams at a national-level competition hosted by Kirori Mal College.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="container">
+    <p class="section-label">Beyond Work</p>
+    <h2 class="section-title">What makes me, me.</h2>
+    <div class="section-divider"></div>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <span class="hobby-emoji">💃</span>
+        <div class="hobby-title">Dancing</div>
+        <div class="hobby-desc">More than a hobby — it's where I'm most myself. 70+ performances, national competitions, and a stage at IIT Bombay. Dance taught me discipline, expression, and how to perform under pressure.</div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-emoji">🧩</span>
+        <div class="hobby-title">Problem Solving</div>
+        <div class="hobby-desc">Case competitions and consulting puzzles genuinely excite me. Whether it's a business case or a brainteaser, I love the process of breaking things apart and building better solutions.</div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-emoji">📚</span>
+        <div class="hobby-title">Reading & Research</div>
+        <div class="hobby-desc">I'm always curious about what's happening in business, markets, and consumer behaviour. Reading helps me stay sharp and connect dots across industries.</div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-emoji">🌏</span>
+        <div class="hobby-title">Exploring Cultures</div>
+        <div class="hobby-desc">Moving to Bhubaneswar for XIMB has been my first big step outside Delhi — and I love it. New cities, new food, and new people make me a sharper thinker and a more empathetic person.</div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-emoji">✍️</span>
+        <div class="hobby-title">Writing & Strategy</div>
+        <div class="hobby-desc">From content strategy to executive presentations, I enjoy the craft of putting ideas into words that move people. Good writing is the last mile of good thinking.</div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-emoji">🎯</span>
+        <div class="hobby-title">Competing</div>
+        <div class="hobby-desc">I seek out competitions — in consulting, dance, and academics. I believe the best way to grow is to step into the arena before you feel ready.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Let's talk.</h2>
+    <div class="section-divider"></div>
+    <p>Whether you're a recruiter, a fellow MBA student, or someone who wants to talk strategy, marketing, or dance — my inbox is always open.</p>
+    <div class="contact-links">
+      <a href="mailto:paridhi.agg30@gmail.com" class="contact-pill">
+        ✉️ paridhi.agg30@gmail.com
+      </a>
+      <a href="tel:+917042606879" class="contact-pill">
+        📞 +91 70426 06879
+      </a>
+      <a href="https://www.linkedin.com/in/" target="_blank" class="contact-pill">
+        💼 LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed with care · Paridhi Aggarwal © 2026</p>
+</footer>
+
+</body>
+</html>
